@@ -88,6 +88,7 @@ button,input,select{font:inherit;color:inherit}
   <section class="sec" id="s1">
     <div class="sh"><span class="n">1</span><h2>เลือกสมุด Blank Rideword</h2></div>
     <p class="lnk">ดูข้อมูลออปชั่นพิเศษเพิ่มเติมได้<a href="https://news.rolth.maxion.gg/2026/03/18/rideworrd-ragnarok-landverse-thailand-path-of-rideword-chapter-1/" target="_blank" rel="noopener noreferrer">ที่นี่</a></p>
+    <p class="note" id="stk" style="margin:0 0 10px"></p>
     <div class="chips" id="statf" role="group" aria-label="กรองตาม option พิเศษ"></div>
     <div id="books"></div>
   </section>
@@ -126,6 +127,7 @@ select,input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12
 
 <style>
 .lnk{margin:-4px 0 14px;font-size:14px}.lnk a{color:var(--acc);text-underline-offset:3px}
+.bk.out{opacity:.45;cursor:not-allowed}.bk.out:hover{border-color:var(--line)}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:2px solid var(--line);cursor:pointer}
 .opt:hover{border-color:var(--acc)}
@@ -198,14 +200,15 @@ const SETS = [
 ];
 
 /* สมุดที่มีขาย: set = เซ็ต Slot 3, stat = Slot 4  (เพิ่ม/ลบได้ตรงนี้) */
-const BOOKS = [
- {set:'gp',stat:'VIT+4'},
- {set:'lh',stat:'LUK+4'},{set:'lh',stat:'INT+4'},
- {set:'eb',stat:'AGI+4'},{set:'eb',stat:'STR+3'},{set:'eb',stat:'DEX+3'},{set:'eb',stat:'INT+3'},
- {set:'pl',stat:'DEX+4'},{set:'pl',stat:'AGI+4'},{set:'pl',stat:'VIT+4'},{set:'pl',stat:'STR+3'},
- {set:'bm',stat:'AGI+4'},{set:'bm',stat:'DEX+4'},{set:'bm',stat:'VIT+4'},{set:'bm',stat:'AGI+3'},
- {set:'dw',stat:'LUK+4'},{set:'dw',stat:'STR+4'},{set:'dw',stat:'DEX+3'},
-].map((b,i)=>({...b,id:'b'+i}));
+/* รายการสำรอง: ใช้เมื่อโหลดสต็อกจาก Google Sheet ไม่ได้ (qty = จำนวนที่เหลือ) */
+let BOOKS = [
+ {set:'gp',stat:'VIT+4',qty:1},
+ {set:'lh',stat:'LUK+4',qty:0},{set:'lh',stat:'INT+4',qty:0},
+ {set:'eb',stat:'STR+3',qty:1},{set:'eb',stat:'DEX+3',qty:0},{set:'eb',stat:'INT+3',qty:1},{set:'eb',stat:'AGI+4',qty:1},
+ {set:'pl',stat:'DEX+4',qty:1},{set:'pl',stat:'AGI+4',qty:1},{set:'pl',stat:'VIT+4',qty:1},{set:'pl',stat:'STR+3',qty:1},
+ {set:'bm',stat:'AGI+3',qty:1},{set:'bm',stat:'AGI+4',qty:2},{set:'bm',stat:'DEX+4',qty:1},{set:'bm',stat:'VIT+4',qty:3},
+ {set:'dw',stat:'DEX+3',qty:0},{set:'dw',stat:'LUK+4',qty:1},{set:'dw',stat:'STR+4',qty:3},
+].map(b=>({...b,id:b.set+':'+b.stat}));
 
 /* อาชีพ + สกิล Chapter 3 (Effect Name / Effect Details) */
 const RISE = 'จะเพิ่มดาเมจขึ้น 10% ในแต่ละครั้งหลังใช้สกิล (สูงสุด 3 ครั้ง)\nถูกยกเลิกโดยอัตโนมัติหลังจากผ่านไป 5 วินาที';
@@ -322,7 +325,7 @@ function renderBooks(){
   $('books').innerHTML=SETS.map(s=>{
     const bs=list.filter(b=>b.set===s.id); if(!bs.length&&st.fset!==s.id) return '';
     return `<div class="set"><div class="seth"><img src="${IMG[s.id]}" alt=""><div><h3>${esc(s.name)}</h3><p>${s.good?'ได้ '+esc(s.good):''}${s.bad?` · <span class="bad">เสีย ${esc(s.bad)}</span>`:''}</p></div></div>
-    ${bs.length?'':'<div class="empty">เซ็ตนี้ยังไม่มีสมุดพร้อมขาย สอบถาม Facebook : Fang Surapakdee ได้</div>'}<div class="grid">${bs.map(b=>`<button class="bk" type="button" data-b="${b.id}" aria-pressed="${st.book===b.id}"><img src="${IMG.book}" alt=""><span><b>${esc(b.stat)}</b><i>${esc(s.name)}</i></span></button>`).join('')}</div></div>`;
+    ${bs.length?'':'<div class="empty">เซ็ตนี้ยังไม่มีสมุดพร้อมขาย สอบถาม Facebook : Fang Surapakdee ได้</div>'}<div class="grid">${bs.map(b=>`<button class="bk${b.qty<1?' out':''}" type="button" data-b="${b.id}" aria-pressed="${st.book===b.id}"${b.qty<1?' disabled':''}><img src="${IMG.book}" alt=""><span><b>${esc(b.stat)}</b><i>${esc(s.name)}${b.qty<1?' · หมด':b.qty>1?' · เหลือ '+b.qty+' เล่ม':''}</i></span></button>`).join('')}</div></div>`;
   }).join('')||'<div class="empty">ไม่มีสมุดเซ็ตนี้</div>';
 }
 function renderJobs(){
@@ -371,7 +374,55 @@ $('o_lv7').addEventListener('change',e=>{st.lv7=e.target.checked;all()});
 $('reset').addEventListener('click',()=>{st={book:null,job:'',skill:null,fset:'all',cross:false,lv7:false};$('toast').textContent='';all()});
 if(st.book&&!BOOKS.some(b=>b.id===st.book))st.book=null;
 if(st.job&&!JOBS.some(j=>j.job===st.job)){st.job='';st.skill=null}
+
+/* ===== สต็อกจาก Google Sheet (คอลัมน์ A = หัวเซ็ต/ออปชั่น, คอลัมน์ B มีข้อความ เช่น sold = ขายแล้ว) ===== */
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTaB_M2DX3fgbPl_fXdUsf4b1vw86HT3x9XzSB5EMfiRCLgqrmJQsUsLlTZG6V-sGL9Z5ZetOrbn2t7/pub?gid=0&single=true&output=csv';
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function sheetBooks(rows){
+  const map={},order=[];let cur=null;
+  for(const r of rows){
+    const a=(r[0]||'').trim(),sold=(r[1]||'').trim()!=='';
+    if(!a)continue;
+    const s=SETS.find(x=>x.name.toLowerCase()===a.toLowerCase());
+    if(s){cur=s.id;continue}
+    const m=a.match(/^([A-Za-z]+)\s*\+\s*(\d+)$/);
+    if(m&&cur){
+      const stat=m[1].toUpperCase()+'+'+m[2],id=cur+':'+stat;
+      if(!map[id]){map[id]={set:cur,stat,id,qty:0};order.push(id)}
+      if(!sold)map[id].qty++;
+    }else if(/^[A-Za-z][A-Za-z ]+$/.test(a)){cur=null}
+  }
+  return order.map(id=>map[id]);
+}
+async function loadSheet(){
+  try{
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+    const r=await fetch(SHEET_URL+'&t='+Date.now(),{signal:ac.signal,cache:'no-store'});
+    clearTimeout(to);
+    if(!r.ok)throw new Error('http');
+    const list=sheetBooks(parseCSV(await r.text()));
+    if(!list.length)throw new Error('empty');
+    BOOKS=list;
+    if(st.book&&!BOOKS.some(b=>b.id===st.book&&b.qty>0))st.book=null;
+    $('stk').textContent='';
+    all();
+  }catch(e){
+    $('stk').textContent='โหลดสต็อกล่าสุดไม่ได้ ตอนนี้แสดงรายการสำรอง กรุณาสอบถามก่อนสั่ง';
+  }
+}
+if(st.book&&!BOOKS.some(b=>b.id===st.book&&b.qty>0))st.book=null;
 all();
+loadSheet();
 }
 </script>
 </body>
