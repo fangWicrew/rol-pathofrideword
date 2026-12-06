@@ -27,7 +27,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.k{font-family:Kanit,Sarabun,sans-serif;font-weight:600;line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -50,19 +50,22 @@ button,input,select{font:inherit;color:inherit}
 <header class="hero"><div class="in">
   <img src="data:image/png;base64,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" alt="">
   <div style="flex:1 1 320px">
-    <h1>สมุด Rideword 3</h1>
-    <p>เลือกสมุด Blank Rideword จากใน list ที่มีตาม option ที่คุณต้องการ จากนั้นเลือกอาชีพกับสกิล เสร็จแล้วแคปหน้าจอสรุปส่งให้ Facebook : Fang Surapakdee ได้เลยจ้า</p>
-    <div class="steps" id="steps"><span class="on">1 เลือกสมุด</span><span>2 เลือกอาชีพ / สกิล</span><span>3 สรุปข้อมูล</span></div>
+    <h1 data-t="title"></h1>
+    <p data-t="heroP"></p>
   </div>
 </div></header>
+<nav class="bar" aria-label="Steps"><div class="in">
+  <div class="pills" id="steps"><button type="button" class="on" data-go="s1"><span class="l" data-t="nav1"></span><span class="s" data-t="nav1s"></span></button><button type="button" data-go="s2"><span class="l" data-t="nav2"></span><span class="s" data-t="nav2s"></span></button><button type="button" data-go="s3" data-t="nav3"></button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="th" aria-pressed="true">TH</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></nav>
 
 <style>
 .wrap{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.side{position:sticky;top:16px}}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
 .sec~.sec{margin-top:28px}
 .sh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
-.sh h2{font-size:24px}.sh .n{font:700 15px Kanit;background:var(--deep);color:var(--gold);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;align-self:center}
+.sh h2{font-size:24px}.sh .n{font:700 15px Kanit;background:var(--gold);color:#1a1236;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;align-self:center}
 .sh small{color:var(--mute);font-size:14px}
 .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px;margin:0 -4px 12px;scrollbar-width:thin}.chips>*{flex:none}
 .chip{min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font:500 14px Kanit}
@@ -76,19 +79,20 @@ button,input,select{font:inherit;color:inherit}
 .seth h3{font-size:19px}.seth p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .seth .bad{color:#e0475b}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.bk{position:relative;display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:64px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer;text-align:start}
+.bk{position:relative;display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer;text-align:start}
 .bk:hover{border-color:var(--acc)}
 .bk[aria-pressed=true]{border-color:var(--gold);background:light-dark(#fff8e1,#2c2340);box-shadow:0 0 0 3px #f5b50a33}
-.bk img{width:38px;height:38px;flex:none}
-.bk b{font:600 17px Kanit;display:block}.bk i{font-style:normal;font-size:13px;color:var(--mute)}
+.bk img{width:24px;height:24px;flex:none;border-radius:6px}
+.bk b{font:600 17px Kanit;line-height:1.25;display:block}.bk i{font-style:normal;font-size:13px;line-height:1.3;color:var(--mute);display:block;margin-top:1px}
 .empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 </style>
 <main class="wrap">
 <div>
   <section class="sec" id="s1">
-    <div class="sh"><span class="n">1</span><h2>เลือกสมุด Blank Rideword</h2></div>
-    <p class="lnk">ดูข้อมูลออปชั่นพิเศษเพิ่มเติมได้<a href="https://news.rolth.maxion.gg/2026/03/18/rideworrd-ragnarok-landverse-thailand-path-of-rideword-chapter-1/" target="_blank" rel="noopener noreferrer">ที่นี่</a></p>
+    <div class="sh"><span class="n">1</span><h2 data-t="h1"></h2></div>
+    <p class="lnk"><span data-t="lnk1"></span><a href="https://news.rolth.maxion.gg/2026/03/18/rideword-ragnarok-landverse-thailand-path-of-rideword-chapter-1/" target="_blank" rel="noopener noreferrer" data-t="here"></a></p>
     <p class="note" id="stk" style="margin:0 0 10px"></p>
+    <div class="lgd"><label class="tg"><input type="checkbox" id="hideSold"><span data-t="hideSold"></span></label></div>
     <div class="chips" id="statf" role="group" aria-label="กรองตาม option พิเศษ"></div>
     <div id="books"></div>
   </section>
@@ -108,26 +112,25 @@ select,input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style>
   <section class="sec" id="s2">
-    <div class="sh"><span class="n">2</span><h2>เลือกอาชีพ และสกิล Chapter 3</h2></div>
-    <p class="lnk">ดูข้อมูลสกิลพิเศษที่ได้จาก Rideword3 เพิ่มเติม <a href="https://news.rolth.maxion.gg/2026/09/23/rideword%f0%9f%93%9a-ragnarok-landverse-thailand-path-of-rideword-chapter-3-the-forbidden-page/" target="_blank" rel="noopener noreferrer">ที่นี่</a></p>
+    <div class="sh"><span class="n">2</span><h2 data-t="h2"></h2></div>
+    <p class="lnk"><span data-t="lnk2"></span><a href="https://news.rolth.maxion.gg/2026/09/23/rideword%f0%9f%93%9a-ragnarok-landverse-thailand-path-of-rideword-chapter-3-the-forbidden-page/" target="_blank" rel="noopener noreferrer" data-t="here"></a></p>
     <div>
-      <div><label class="l" for="job">อาชีพ</label><select id="job"></select></div>
+      <div><label class="l" for="job" data-t="job"></label><select id="job"></select></div>
     </div>
     <div class="skills" id="skills"></div>
   </section>
 
   <section class="sec" id="s2b">
-    <div class="sh"><span class="n">+</span><h2>ออปชั่นเสริม</h2></div>
+    <div class="sh"><span class="n">+</span><h2 data-t="hExtra"></h2></div>
     <div class="opts">
-      <label class="opt" for="o_cross"><input type="checkbox" id="o_cross"><div><b>มิ้น Cross Server</b></div></label>
-      <label class="opt" for="o_lv7"><input type="checkbox" id="o_lv7"><div><b>อัพออปชั่นพิเศษเป็น Lv.7</b></div></label>
+      <label class="opt" for="o_cross"><input type="checkbox" id="o_cross"><div><b data-t="optCross"></b></div></label>
+      <label class="opt" for="o_lv7"><input type="checkbox" id="o_lv7"><div><b data-t="optLv7"></b></div></label>
     </div>
   </section>
 </div>
 
 <style>
 .lnk{margin:-4px 0 14px;font-size:14px}.lnk a{color:var(--acc);text-underline-offset:3px}
-.bk.out{opacity:.45;cursor:not-allowed}.bk.out:hover{border-color:var(--line)}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:2px solid var(--line);cursor:pointer}
 .opt:hover{border-color:var(--acc)}
@@ -161,24 +164,54 @@ select,input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12
 </style>
 <aside class="side">
   <section class="sec" id="s3">
-    <div class="sh"><span class="n">3</span><h2>สรุปข้อมูล</h2></div>
+    <div class="sh"><span class="n">3</span><h2 data-t="h3"></h2></div>
     <div class="ro" aria-label="ตัวอย่างสมุดที่จะได้">
       <div class="top">
         <div class="ic"><img id="roImg" alt=""></div>
-        <div style="flex:1"><div class="nm" id="roName"></div><div class="ds" id="roDesc"></div><div class="wt">น้ำหนัก: 0</div></div>
+        <div style="flex:1"><div class="nm" id="roName"></div><div class="ds" id="roDesc"></div><div class="wt" data-t="weight"></div></div>
       </div>
       <div class="bar" id="roBar"></div>
     </div>
     <dl class="sum" id="sum"></dl>
     <dl class="sum" id="pr" style="margin-top:0"></dl>
-    <div class="price"><span class="k">ราคารวม</span><b id="total" style="color:var(--acc)"></b></div>
+    <div class="price"><span class="k" data-t="total"></span><b id="total" style="color:var(--acc)"></b></div>
     <p class="wait" id="wait"></p>
-    <div class="btns"><button class="btn" id="copy" type="button">คัดลอกเป็นข้อความ</button><button class="btn" id="reset" type="button">เริ่มใหม่</button></div>
+    <div class="btns"><button class="btn" id="copy" type="button" data-t="copy"></button><button class="btn" id="reset" type="button" data-t="reset"></button></div>
     <div id="toast" role="status"></div>
   </section>
 </aside>
 </main>
 
+<style>
+:root{--ok:light-dark(#157a46,#5ee08f);--okbg:light-dark(#e3f6ec,#12301f);--no:light-dark(#b4233a,#ff93a5);--nobg:light-dark(#fde8ec,#3a1620)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1a1236;z-index:41}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#1a1236;color:#fff;border-bottom:1px solid #ffffff1a;box-shadow:0 6px 18px #0004}
+.bar .in{max-width:1240px;margin:auto;display:flex;gap:10px;align-items:center;padding:8px max(5vw,16px)}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.pills button{flex:none;font:500 14px Kanit,sans-serif;padding:7px 13px;min-height:38px;border-radius:99px;border:0;background:#ffffff14;color:#e8e1ff;cursor:pointer}
+.pills button:hover{background:#ffffff26}
+.pills button.on{background:var(--gold);color:#1a1236}
+.pills button.done::after{content:" ✓"}
+.pills .s{display:none}
+@media(max-width:360px){.pills .l{display:none}.pills .s{display:inline}}
+.bar .tot{font:700 17px Kanit,sans-serif;color:var(--gold);white-space:nowrap}
+.lang{display:flex;flex:none;border:1px solid #ffffff33;border-radius:99px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#e8e1ff;font:600 13px Kanit,sans-serif;padding:6px 11px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#ffffff26;color:var(--gold)}
+@media(max-width:560px){.bar .tot{font-size:15px}.pills button{padding:7px 10px;font-size:13px}.bar .in{gap:6px}}
+.lgd{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font:500 14px Kanit,sans-serif;margin:0 0 14px}
+.lg.ok{color:var(--ok)}.lg.no{color:var(--no)}
+.tg{margin-inline-start:auto;display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--mute);min-height:32px}
+.tg input{width:18px;height:18px;accent-color:#5b3fd6}
+.bk .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-inline-end:7px;position:relative;top:-1px}
+.bk[aria-pressed=true]{border-color:var(--gold)}
+.bk.out{border-style:dashed;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 8px,light-dark(#0000000a,#ffffff0a) 8px 16px)}
+.bk.out:hover{border-color:var(--line)}
+.bk.out img{filter:grayscale(1);opacity:.4}
+.bk.out b{color:var(--mute);text-decoration:line-through}
+.bk .tag{position:absolute;top:-10px;right:10px;font:600 12px/1 Kanit,sans-serif;font-style:normal;padding:4px 9px;border-radius:99px;border:1px solid}
+.bk .tag.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+</style>
 <script>
 {
 /* ===== ตั้งค่าร้าน ===== */
@@ -314,64 +347,182 @@ const JOBS = [
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setOf=id=>SETS.find(s=>s.id===id);
-let st={book:null,job:'',skill:null,fset:'all',cross:false,lv7:false};
+let st={book:null,job:'',skill:null,fset:'all',cross:false,lv7:false,hideSold:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('rw-order')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('rw-order',JSON.stringify(st))}catch(e){}};
+
+/* ===== ภาษา TH / EN ===== */
+let lang='th';
+try{const v=localStorage.getItem('rw-lang');if(v==='en'||v==='th')lang=v}catch(e){}
+let stkFail=false;
+const T={
+ th:{
+  title:'สมุด Rideword 3',
+  heroP:'เลือกสมุด Blank Rideword จากใน list ที่มีตาม option ที่คุณต้องการ จากนั้นเลือกอาชีพกับสกิล เสร็จแล้วแคปหน้าจอสรุปส่งให้ Facebook : Fang Surapakdee ได้เลยจ้า',
+  nav1:'1 เลือกสมุด',nav1s:'1 สมุด',nav2:'2 เลือกสกิล',nav2s:'2 สกิล',nav3:'3 สรุป',
+  h1:'เลือกสมุด Blank Rideword',lnk1:'ดูข้อมูลออปชั่นพิเศษเพิ่มเติมได้',lnk2:'ดูข้อมูลสกิลพิเศษที่ได้จาก Rideword3 เพิ่มเติม',here:'ที่นี่',
+  inStock:'มีของ',soldOut:'หมด',hideSold:'ซ่อนที่หมดแล้ว',left:n=>`เหลือ ${n} เล่ม`,qty:n=>`${n} เล่ม`,
+  gain:'ได้',lose:'เสีย',
+  noSet:'เซ็ตนี้ยังไม่มีสมุดพร้อมขาย สอบถาม Facebook : Fang Surapakdee ได้',noBook:'ไม่มีสมุดเซ็ตนี้',
+  stkFail:'โหลดสต็อกล่าสุดไม่ได้ ตอนนี้แสดงรายการสำรอง กรุณาสอบถามก่อนสั่ง',
+  h2:'เลือกอาชีพ และสกิล Chapter 3',job:'อาชีพ',pickJob:'— เลือกอาชีพ —',baseAll:'ทุกสกิลของอาชีพนี้: ',pickJobFirst:'เลือกอาชีพก่อน แล้วสกิลจะขึ้นตรงนี้',
+  hExtra:'ออปชั่นเสริม',optCross:'มิ้น Cross Server',optLv7:'อัพออปชั่นพิเศษเป็น Lv.7',
+  h3:'สรุปข้อมูล',weight:'น้ำหนัก: 0',noBookYet:'ยังไม่ได้เลือกสมุด',emptyDesc:'หนังสือ Rideword เปล่าๆ\nรอเลือกอาชีพและสกิล',random:'สุ่ม',
+  rJob:'อาชีพ',rSkill:'Skill ที่เลือก',rRefine:'ตีบวก',rCross:'มิ้น Cross Server',yes:'ต้องการ',no:'ไม่ต้องการ',
+  miss:'ยังขาด: ',mBook:'สมุด',mJob:'อาชีพ',mSkill:'สกิล',done:'ครบแล้ว แคปหน้าจอส่งมาที่ Facebook : Fang Surapakdee ได้เลย',
+  total:'ราคารวม',unit:'บาท',pBase:'สมุด + อาชีพ/สกิล',pCross:'มิ้น Cross Server (ราคาโดยประมาณ รอเซิฟอัพเดตข้อมูล)',pLv7:'อัพออปชั่นพิเศษ Lv.7',
+  copy:'คัดลอกเป็นข้อความ',reset:'เริ่มใหม่',copied:'คัดลอกแล้ว วางในแชท Facebook : Fang Surapakdee ได้เลย',copyFail:'คัดลอกไม่ได้ ใช้แคปหน้าจอแทน'
+ },
+ en:{
+  title:'Rideword 3 Book Order',
+  heroP:'Pick a Blank Rideword book with the option you want from the list, then choose a job and skill. When you are done, screenshot the summary and send it to Facebook : Fang Surapakdee.',
+  nav1:'1 Book',nav1s:'1 Book',nav2:'2 Skill',nav2s:'2 Skill',nav3:'3 Summary',
+  h1:'Choose a Blank Rideword book',lnk1:'More info on the special options ',lnk2:'More info on the special skills from Rideword3 ',here:'here',
+  inStock:'In stock',soldOut:'Sold out',hideSold:'Hide sold out',left:n=>`${n} left`,qty:n=>`${n} book${n===1?'':'s'}`,
+  gain:'Gain',lose:'Lose',
+  noSet:'No books for this set are available yet. Ask Facebook : Fang Surapakdee.',noBook:'No books in this set',
+  stkFail:'Could not load the latest stock. Showing a backup list, please check with us before ordering.',
+  h2:'Choose a job and Chapter 3 skill',job:'Job',pickJob:'— Choose a job —',baseAll:'Every skill of this job: ',pickJobFirst:'Choose a job first and its skills will show up here',
+  hExtra:'Extras',optCross:'Mint Cross Server',optLv7:'Upgrade special option to Lv.7',
+  h3:'Summary',weight:'Weight: 0',noBookYet:'No book selected yet',emptyDesc:'An empty Rideword book.\nWaiting for a job and skill.',random:'Random',
+  rJob:'Job',rSkill:'Selected skill',rRefine:'Refine',rCross:'Mint Cross Server',yes:'Yes',no:'No',
+  miss:'Still missing: ',mBook:'book',mJob:'job',mSkill:'skill',done:'All set! Screenshot this and send it to Facebook : Fang Surapakdee',
+  total:'Total',unit:'THB',pBase:'Book + job/skill',pCross:'Mint Cross Server (estimated price, pending server data update)',pLv7:'Special option upgrade Lv.7',
+  copy:'Copy as text',reset:'Reset',copied:'Copied. Paste it into your chat with Facebook : Fang Surapakdee',copyFail:'Could not copy. Please use a screenshot instead'
+ }
+};
+const t=(k,...a)=>{const v=(T[lang]||T.th)[k];return typeof v==='function'?v(...a):v};
+
+/* คำอธิบายสกิลภาษาอังกฤษ (แปลเอง เรียงตามลำดับเดียวกับ JOBS) */
+const RISE_E='increases damage by 10% after each use of the skill (max 3 times)\nAutomatically cancelled after 5 seconds';
+const AOE_E=n=>`changes single-target damage into ${n} area damage around the target`;
+const CRIT_E='changes damage to Critical type', DEF_E='ignores 100% DEF', MDEF_E='ignores 100% MDEF';
+const TWICE_E=x=>'deals damage twice per cast'+(x?'\n'+x:'');
+const JOBS_EN={
+ 'Rune Knight':['Activates Dragon Crush Lv.2',[
+  'Sonic Wave '+AOE_E('5×5'),'Hundred Spear '+RISE_E,'Wind Cutter '+CRIT_E,'Wind Cutter '+DEF_E,
+  'Ignition Break '+TWICE_E('Critical Rate -50'),
+  'Dragon Breath and Dragon Breath - WATER\nignore the target\'s FLEE','Dragon Breath and Dragon Breath - WATER\n'+DEF_E]],
+ 'Royal Guard':['Activates Steadfast Lv.1',[
+  'Cannon Spear '+RISE_E,'Vanishing Point '+AOE_E('5×5'),'Burst Attack '+AOE_E('5×5'),'Overbrand '+CRIT_E,'Overbrand '+DEF_E,
+  'Hesperus Lit '+RISE_E,'Increases Genesis Ray damage by 50% against Holy, Shadow or Undead element enemies',
+  'Earth Drive '+RISE_E,'Shield Press '+AOE_E('5×5')]],
+ 'Mechanic':['Activates Barbarian Lv.1',[
+  'Axe Boomerang '+CRIT_E,'Axe Tornado '+DEF_E,'Power Swing changes the cast range to 7 cells','Lava Flow '+CRIT_E,'Knuckle Boost '+CRIT_E,
+  'Knuckle Boost '+TWICE_E('STR -30'),'Vulcan Arm '+AOE_E('7×7'),
+  'Increases Flame Launcher damage by 150% against Earth element enemies','Arm Cannon '+RISE_E,
+  'Increases Ice Launcher damage by 150% against Fire element enemies']],
+ 'Genetic':["Activates Philosopher's Stone Lv.5",[
+  'Cart Cannon '+TWICE_E('INT -30'),'Cart Tornado '+DEF_E,'Spore Explosion '+CRIT_E,
+  'The debuff effect of Spore Explosion is increased by a further 20%\n(Total: normal enemies +30% / boss monsters +15%)',
+  'Hell Plant '+CRIT_E,'Hell Plant '+AOE_E('9×9')]],
+ 'Warlock':['Activates Blink Lv.1',[
+  'When Soul Expansion is used, there is a 100% chance to automatically cast Napalm Vulcan Lv.5 afterwards',
+  'Hell Inferno '+RISE_E,'Increases the elemental resistance reduction of the [Magical Intoxication] status by 10% (60% in total)',
+  'Crimson Rock '+RISE_E,'Jack Frost '+RISE_E,'Chain Lightning '+AOE_E('5×5'),'Earth Strain '+MDEF_E]],
+ 'Sorcerer':['Activates Elemental Elite Lv.1',[
+  'Increases Diamond Dust damage by 100% against Fire element enemies','Increases Earth Grave damage by 100% against Wind element enemies',
+  'Poison Burst '+MDEF_E,'Once Spell Fist Lv.10 is learned, normal attacks have a 30% chance to deal 3 hits of damage instead',
+  'Psychic Wave '+MDEF_E,'Increases Varetyr Spear damage by 100% against Water element enemies']],
+ 'Minstrel & Wanderer':['Activates Farstrike Lv.1\nIf held by a Minstrel, activates Minstrel Rearrange Lv.4\nIf held by a Wanderer, activates Wanderer Rearrange Lv.5',[
+  'Reverberation increases its AOE range to 9×9','Metallic Sound '+RISE_E,'Severe Rainstorm '+RISE_E,
+  'Great Echo '+TWICE_E('Increases the cooldown of Great Echo by 0.2 seconds')]],
+ 'Ranger':['Activates Warg Ranger Lv.1',[
+  'Aimed Bolt has a 50% chance to attack 7 times instead','Arrow Storm '+CRIT_E,'Arrow Storm '+DEF_E,'Warg Strike '+AOE_E('5×5'),'Focused Arrow Strike '+RISE_E]],
+ 'Guillotine Cross':['Activates Poison Master Lv.1',[
+  'Rolling Cutter '+DEF_E+' and increases the skill range to 9x','Cross Ripper Slash '+AOE_E('5×5'),'Cross Ripper Slash '+CRIT_E,
+  'Cross Impact '+AOE_E('5×5'),'Counter Slash '+RISE_E]],
+ 'Shadow Chaser':['Activates Arise Lv.1',[
+  'Fatal Menace has a 50% chance to deal an extra 3rd hit of damage (when wearing a Dagger)','Triangle Shot '+AOE_E('5×5'),
+  'Adds skills that can be chosen for Auto Spell\nIgnition Break, Axe Tornado, Genesis Ray, Earth Strain, Arrow Storm']],
+ 'Arch Bishop':["Activates God's Blessing Lv.1",[
+  'Judex '+RISE_E,'Increases Adoramus damage by 50% against Holy, Shadow or Undead element enemies','Duple Light '+AOE_E('5×5')]],
+ 'Sura':['Activates King Boxing Lv.1',[
+  'Rampage Blast '+CRIT_E,'Rampage Blast '+RISE_E,'Tiger Cannon '+TWICE_E('MaxHP -5000'),'Lightning Ride '+TWICE_E('Critical Rate -50'),'Knuckle Arrow '+AOE_E('5×5')]]
+};
+const jobBase=j=>lang==='en'&&JOBS_EN[j.job]?JOBS_EN[j.job][0]:j.base;
+const skillOwn=(j,i)=>lang==='en'&&JOBS_EN[j.job]&&JOBS_EN[j.job][1][i]?JOBS_EN[j.job][1][i]:j.skills[i].own;
+
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+}
+function setLang(l){lang=l;try{localStorage.setItem('rw-lang',l)}catch(e){}applyLang();all()}
 
 function renderBooks(){
   if(st.fset!=='all'&&!SETS.some(s=>s.id===st.fset))st.fset='all';
   $('statf').innerHTML=`<button class="chip" type="button" data-s="all" aria-pressed="${st.fset==='all'}">All</button>`+SETS.map(s=>`<button class="chip" type="button" data-s="${s.id}" aria-pressed="${st.fset===s.id}" title="${esc(s.name)}" aria-label="${esc(s.name)}"><img src="${IMG[s.id]}" alt=""></button>`).join('');
-  const list=BOOKS.filter(b=>st.fset==='all'||b.set===st.fset);
+  $('hideSold').checked=!!st.hideSold;
+  const list=BOOKS.filter(b=>(st.fset==='all'||b.set===st.fset)&&!(st.hideSold&&b.qty<1));
   $('books').innerHTML=SETS.map(s=>{
-    const bs=list.filter(b=>b.set===s.id); if(!bs.length&&st.fset!==s.id) return '';
-    return `<div class="set"><div class="seth"><img src="${IMG[s.id]}" alt=""><div><h3>${esc(s.name)}</h3><p>${s.good?'ได้ '+esc(s.good):''}${s.bad?` · <span class="bad">เสีย ${esc(s.bad)}</span>`:''}</p></div></div>
-    ${bs.length?'':'<div class="empty">เซ็ตนี้ยังไม่มีสมุดพร้อมขาย สอบถาม Facebook : Fang Surapakdee ได้</div>'}<div class="grid">${bs.map(b=>`<button class="bk${b.qty<1?' out':''}" type="button" data-b="${b.id}" aria-pressed="${st.book===b.id}"${b.qty<1?' disabled':''}><img src="${IMG.book}" alt=""><span><b>${esc(b.stat)}</b><i>${esc(s.name)}${b.qty<1?' · หมด':b.qty>1?' · เหลือ '+b.qty+' เล่ม':''}</i></span></button>`).join('')}</div></div>`;
-  }).join('')||'<div class="empty">ไม่มีสมุดเซ็ตนี้</div>';
+    const bs=list.filter(b=>b.set===s.id).sort((a,b)=>(b.qty>0)-(a.qty>0)); if(!bs.length&&st.fset!==s.id) return '';
+    const cards=bs.map(b=>{const out=b.qty<1;return `<button class="bk ${out?'out':'in'}" type="button" data-b="${b.id}" aria-pressed="${st.book===b.id}"${out?' disabled':''}><img src="${IMG.book}" alt=""><span><b>${out?'':'<span class="dot"></span>'}${esc(b.stat)}</b>${!out&&b.qty>1?`<i>${t('left',b.qty)}</i>`:''}</span>${out?`<em class="tag no">${t('soldOut')}</em>`:''}</button>`}).join('');
+    return `<div class="set"><div class="seth"><img src="${IMG[s.id]}" alt=""><div><h3>${esc(s.name)}</h3><p>${s.good?t('gain')+' '+esc(s.good):''}${s.bad?` · <span class="bad">${t('lose')} ${esc(s.bad)}</span>`:''}</p></div></div>
+    ${bs.length?'':`<div class="empty">${t('noSet')}</div>`}<div class="grid">${cards}</div></div>`;
+  }).join('')||`<div class="empty">${t('noBook')}</div>`;
 }
 function renderJobs(){
-  $('job').innerHTML='<option value="">— เลือกอาชีพ —</option>'+JOBS.map(j=>`<option value="${esc(j.job)}"${st.job===j.job?' selected':''}>${esc(j.job)}</option>`).join('');
+  $('job').innerHTML=`<option value="">${t('pickJob')}</option>`+JOBS.map(j=>`<option value="${esc(j.job)}"${st.job===j.job?' selected':''}>${esc(j.job)}</option>`).join('');
   const j=JOBS.find(x=>x.job===st.job);
-  $('skills').innerHTML=j?`<p class="base">ทุกสกิลของอาชีพนี้: ${esc(j.base).replace(/\n/g,'<br>')}</p>`+j.skills.map((k,i)=>`<button class="sk" type="button" data-k="${i}" aria-pressed="${st.skill===i}"><b>${esc(k.name)}</b><span>${esc(k.own)}</span></button>`).join(''):'<div class="empty">เลือกอาชีพก่อน แล้วสกิลจะขึ้นตรงนี้</div>';
+  $('skills').innerHTML=j?`<p class="base">${t('baseAll')}${esc(jobBase(j)).replace(/\n/g,'<br>')}</p>`+j.skills.map((k,i)=>`<button class="sk" type="button" data-k="${i}" aria-pressed="${st.skill===i}"><b>${esc(k.name)}</b><span>${esc(skillOwn(j,i))}</span></button>`).join(''):`<div class="empty">${t('pickJobFirst')}</div>`;
 }
 function renderSum(){
   const b=BOOKS.find(x=>x.id===st.book), s=b&&setOf(b.set), j=JOBS.find(x=>x.job===st.job), k=j&&j.skills[st.skill];
   $('roImg').src=k&&IMG[k.icon]?IMG[k.icon]:IMG.book;
-  $('roName').textContent=k?'+7 '+k.name:b?'[Season] Blank Rideword':'ยังไม่ได้เลือกสมุด';
-  $('roDesc').textContent=k?k.detail:'หนังสือ Rideword เปล่าๆ\nรอเลือกอาชีพและสกิล';
+  $('roName').textContent=k?'+7 '+k.name:b?'[Season] Blank Rideword':t('noBookYet');
+  $('roDesc').textContent=k?jobBase(j)+'\n'+skillOwn(j,st.skill):t('emptyDesc');
   $('roBar').innerHTML=[
     '<span class="slot e" title="Slot 1"></span>',
-    '<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">สุ่ม</span>',
+    `<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">${t('random')}</span>`,
     s?`<span class="slot" title="Slot 3" style="width:auto;padding:0 4px;gap:3px;display:flex;align-items:center"><img src="${IMG[s.id]}" alt="">${st.lv7?'Lv.7':''}</span>`:'<span class="slot e" title="Slot 3"></span>',
     b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${esc(b.stat)}</span>`:'<span class="slot e" title="Slot 4"></span>'
   ].join('');
-  const rows=[['อาชีพ',j?j.job:'—'],['สกิล (Ch.3)',k?k.name:'—'],['Slot 4',b?b.stat:'—'],['Slot 3',s?s.name+(st.lv7?' Lv.7':''):'—'],['Slot 2','สุ่ม'],['ตีบวก','+7'],['มิ้น Cross Server',st.cross?'ต้องการ':'ไม่ต้องการ']];
+  const rows=[[t('rJob'),j?j.job:'—'],[t('rSkill'),k?k.name:'—'],['Slot 4',b?b.stat:'—'],['Slot 3',s?s.name+(st.lv7?' Lv.7':''):'—'],['Slot 2',t('random')],[t('rRefine'),'+7'],[t('rCross'),st.cross?t('yes'):t('no')]];
   $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
-  const miss=[!b&&'สมุด',!j&&'อาชีพ',j&&!k&&'สกิล'].filter(Boolean);
-  $('wait').textContent=miss.length?'ยังขาด: '+miss.join(', '):'ครบแล้ว แคปหน้าจอส่งมาที่ Facebook : Fang Surapakdee ได้เลย';
+  const miss=[!b&&t('mBook'),!j&&t('mJob'),j&&!k&&t('mSkill')].filter(Boolean);
+  $('wait').textContent=miss.length?t('miss')+miss.join(', '):t('done');
   const step=!b?0:!k?1:2;
-  [...$('steps').children].forEach((e,i)=>e.classList.toggle('on',i===step));
+  [...$('steps').children].forEach((e,i)=>e.classList.toggle('done',i<step));
   window.__txt=rows.map(r=>`${r[0]}: ${r[1]}`).join('\n');
 }
 function renderPrice(){
-  const L=[['สมุด + อาชีพ/สกิล',PRICE_BASE]];
-  if(st.cross)L.push(['มิ้น Cross Server (ราคาโดยประมาณ รอเซิฟอัพเดตข้อมูล)',PRICE_CROSS]);
-  if(st.lv7)L.push(['อัพออปชั่นพิเศษ Lv.7',PRICE_LV7]);
-  const t=L.reduce((a,r)=>a+r[1],0);
-  $('pr').innerHTML=L.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${r[1]} บาท</dd></div>`).join('');
-  $('total').textContent=t+' บาท';
-  window.__txt+='\n'+L.map(r=>r[0]+': '+r[1]+' บาท').join('\n')+'\nราคารวม: '+t+' บาท';
+  const L=[[t('pBase'),PRICE_BASE]];
+  if(st.cross)L.push([t('pCross'),PRICE_CROSS]);
+  if(st.lv7)L.push([t('pLv7'),PRICE_LV7]);
+  const tot=L.reduce((a,r)=>a+r[1],0), u=' '+t('unit');
+  $('pr').innerHTML=L.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${r[1]}${u}</dd></div>`).join('');
+  $('total').textContent=tot+u;
+  window.__txt+='\n'+L.map(r=>r[0]+': '+r[1]+u).join('\n')+'\n'+t('total')+': '+tot+u;
 }
 function renderOpts(){$('o_cross').checked=!!st.cross;$('o_lv7').checked=!!st.lv7}
-function all(){renderBooks();renderJobs();renderOpts();renderSum();renderPrice();save()}
+function all(){renderBooks();renderJobs();renderOpts();renderSum();renderPrice();$('stk').textContent=stkFail?t('stkFail'):'';save()}
 
 $('statf').addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c){st.fset=c.dataset.s;all()}});
-$('books').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(c){st.book=c.dataset.b;all()}});
+$('books').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(c&&!c.disabled){st.book=c.dataset.b;all()}});
 $('job').addEventListener('change',e=>{st.job=e.target.value;st.skill=null;all()});
 $('skills').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){st.skill=+c.dataset.k;all();if(innerWidth<1000)$('s3').scrollIntoView({behavior:'smooth'})}});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.__txt);$('toast').textContent='คัดลอกแล้ว วางในแชท Facebook : Fang Surapakdee ได้เลย'}catch(e){$('toast').textContent='คัดลอกไม่ได้ ใช้แคปหน้าจอแทน'}});
+/* แถบขั้นตอน: ปุ่มที่ active ตามที่กด / ตามตำแหน่งที่เลื่อนอยู่ */
+let navLock=0;
+const NAV=['s1','s2','s3'];
+const setActive=i=>[...$('steps').children].forEach((e,k)=>e.classList.toggle('on',k===i));
+function spy(){
+  if(Date.now()<navLock)return;
+  const wide=innerWidth>=1000, probe=Math.max(130,innerHeight*0.4);
+  let cur=0;
+  NAV.forEach((id,i)=>{if(wide&&id==='s3')return;if($(id).getBoundingClientRect().top<=probe)cur=i});
+  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  if(end)cur=wide?Math.max(cur,1):2;
+  setActive(cur);
+}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+$('steps').addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){const el=$(c.dataset.go);if(!el)return;setActive(NAV.indexOf(c.dataset.go));navLock=Date.now()+1200;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+document.querySelector('.lang').addEventListener('click',e=>{const c=e.target.closest('[data-l]');if(c)setLang(c.dataset.l)});
+$('hideSold').addEventListener('change',e=>{st.hideSold=e.target.checked;all()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.__txt);$('toast').textContent=t('copied')}catch(e){$('toast').textContent=t('copyFail')}});
 $('o_cross').addEventListener('change',e=>{st.cross=e.target.checked;all()});
 $('o_lv7').addEventListener('change',e=>{st.lv7=e.target.checked;all()});
-$('reset').addEventListener('click',()=>{st={book:null,job:'',skill:null,fset:'all',cross:false,lv7:false};$('toast').textContent='';all()});
+$('reset').addEventListener('click',()=>{st={book:null,job:'',skill:null,fset:'all',cross:false,lv7:false,hideSold:st.hideSold};$('toast').textContent='';all()});
 if(st.book&&!BOOKS.some(b=>b.id===st.book))st.book=null;
 if(st.job&&!JOBS.some(j=>j.job===st.job)){st.job='';st.skill=null}
 
@@ -414,14 +565,16 @@ async function loadSheet(){
     if(!list.length)throw new Error('empty');
     BOOKS=list;
     if(st.book&&!BOOKS.some(b=>b.id===st.book&&b.qty>0))st.book=null;
-    $('stk').textContent='';
+    stkFail=false;
     all();
   }catch(e){
-    $('stk').textContent='โหลดสต็อกล่าสุดไม่ได้ ตอนนี้แสดงรายการสำรอง กรุณาสอบถามก่อนสั่ง';
+    stkFail=true;all();
   }
 }
 if(st.book&&!BOOKS.some(b=>b.id===st.book&&b.qty>0))st.book=null;
+applyLang();
 all();
+spy();
 loadSheet();
 }
 </script>
