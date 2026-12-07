@@ -153,6 +153,7 @@ select,input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12
 .sum{margin-top:16px;display:grid;gap:0}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum dt{color:var(--mute)}.sum dd{margin:0;text-align:end;font-weight:600}
+.sum dd .sub{display:block;font:400 12px/1.3 Kanit,sans-serif;color:var(--mute);margin-top:3px}
 .oid{font:600 13px Kanit;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:10px}
 .price{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
 .price b{font:700 30px Kanit;color:var(--gold);white-space:nowrap}
@@ -366,11 +367,11 @@ const T={
   noSet:'เซ็ตนี้ยังไม่มีสมุดพร้อมขาย สอบถาม Facebook : Fang Surapakdee ได้',noBook:'ไม่มีสมุดเซ็ตนี้',
   stkFail:'โหลดสต็อกล่าสุดไม่ได้ ตอนนี้แสดงรายการสำรอง กรุณาสอบถามก่อนสั่ง',
   h2:'เลือกอาชีพ และสกิล Chapter 3',job:'อาชีพ',pickJob:'— เลือกอาชีพ —',baseAll:'ทุกสกิลของอาชีพนี้: ',pickJobFirst:'เลือกอาชีพก่อน แล้วสกิลจะขึ้นตรงนี้',
-  hExtra:'ออปชั่นเสริม',optCross:'มิ้น Cross Server',optLv7:'อัพออปชั่นพิเศษเป็น Lv.7',
+  hExtra:'ออปชั่นเสริม',optCross:'มิ้น Cross Server',optLv7:'อัพออปชั่น Slot 3 เป็น Lv.7',
   h3:'สรุปข้อมูล',weight:'น้ำหนัก: 0',noBookYet:'ยังไม่ได้เลือกสมุด',emptyDesc:'หนังสือ Rideword เปล่าๆ\nรอเลือกอาชีพและสกิล',random:'สุ่ม',
   rJob:'อาชีพ',rSkill:'Skill ที่เลือก',rRefine:'ตีบวก',rCross:'มิ้น Cross Server',yes:'ต้องการ',no:'ไม่ต้องการ',
   miss:'ยังขาด: ',mBook:'สมุด',mJob:'อาชีพ',mSkill:'สกิล',done:'ครบแล้ว แคปหน้าจอส่งมาที่ Facebook : Fang Surapakdee ได้เลย',
-  total:'ราคารวม',unit:'บาท',pBase:'สมุด + อาชีพ/สกิล',pCross:'มิ้น Cross Server (ราคาโดยประมาณ รอเซิฟอัพเดตข้อมูล)',pLv7:'อัพออปชั่นพิเศษ Lv.7',
+  total:'ราคารวม',unit:'บาท',pBase:'สมุด + อาชีพ/สกิล',pCross:'มิ้น Cross Server (ราคาโดยประมาณ รอเซิฟอัพเดตข้อมูล)',pLv7:'อัพออปชั่น Slot 3 เป็น Lv.7',
   copy:'คัดลอกเป็นข้อความ',reset:'เริ่มใหม่',copied:'คัดลอกแล้ว วางในแชท Facebook : Fang Surapakdee ได้เลย',copyFail:'คัดลอกไม่ได้ ใช้แคปหน้าจอแทน'
  },
  en:{
@@ -383,11 +384,11 @@ const T={
   noSet:'No books for this set are available yet. Ask Facebook : Fang Surapakdee.',noBook:'No books in this set',
   stkFail:'Could not load the latest stock. Showing a backup list, please check with us before ordering.',
   h2:'Choose a job and Chapter 3 skill',job:'Job',pickJob:'— Choose a job —',baseAll:'Every skill of this job: ',pickJobFirst:'Choose a job first and its skills will show up here',
-  hExtra:'Extras',optCross:'Mint Cross Server',optLv7:'Upgrade special option to Lv.7',
+  hExtra:'Extras',optCross:'Mint Cross Server',optLv7:'Upgrade Slot 3 option to Lv.7',
   h3:'Summary',weight:'Weight: 0',noBookYet:'No book selected yet',emptyDesc:'An empty Rideword book.\nWaiting for a job and skill.',random:'Random',
   rJob:'Job',rSkill:'Selected skill',rRefine:'Refine',rCross:'Mint Cross Server',yes:'Yes',no:'No',
   miss:'Still missing: ',mBook:'book',mJob:'job',mSkill:'skill',done:'All set! Screenshot this and send it to Facebook : Fang Surapakdee',
-  total:'Total',unit:'THB',pBase:'Book + job/skill',pCross:'Mint Cross Server (estimated price, pending server data update)',pLv7:'Special option upgrade Lv.7',
+  total:'Total',unit:'THB',pBase:'Book + job/skill',pCross:'Mint Cross Server (estimated price, pending server data update)',pLv7:'Upgrade Slot 3 option to Lv.7',
   copy:'Copy as text',reset:'Reset',copied:'Copied. Paste it into your chat with Facebook : Fang Surapakdee',copyFail:'Could not copy. Please use a screenshot instead'
  }
 };
@@ -440,6 +441,16 @@ const JOBS_EN={
  'Sura':['Activates King Boxing Lv.1',[
   'Rampage Blast '+CRIT_E,'Rampage Blast '+RISE_E,'Tiger Cannon '+TWICE_E('MaxHP -5000'),'Lightning Ride '+TWICE_E('Critical Rate -50'),'Knuckle Arrow '+AOE_E('5×5')]]
 };
+/* ค่าสเตตัสของ Slot 3 แต่ละเซ็ต (Lv.1 / Lv.7) */
+const SET_STATS={
+ gp:{1:'ATK +2 / MATK +2',7:'STR +3 / INT +3 / DEX +3 / ATK +14 / MATK +14'},
+ lh:{1:'ATK +1 / Critical Rate +1 / FLEE -1',7:'AGI +3 / ATK +9 / Critical Rate +7 / FLEE -7'},
+ eb:{1:'ATK +1 / MaxHP +20 / HIT -1',7:'STR +3 / ATK +9 / MaxHP +140 / HIT -7'},
+ pl:{1:'FLEE +1 / Perfect Hit +1% / ASPD -1%',7:'VIT +3 / FLEE +7 / Perfect Hit +9% / ASPD -7%'},
+ bm:{1:'ATK +1 / MATK +1 / HIT +1 / Critical Rate -1',7:'DEX +3 / ATK +7 / MATK +7 / HIT +7 / Critical Rate -7'},
+ dw:{1:'MATK +1 / VCT -1% / MaxHP -50',7:'INT +3 / MATK +9 / VCT -4% / MaxHP -350'},
+ ew:{1:'MaxHP +50 / DEF +5 / MDEF +1 / HP Recovery +1%',7:'VIT +3 / MaxHP +350 / DEF +35 / MDEF +7 / HP Recovery +7%'}
+};
 const jobBase=j=>lang==='en'&&JOBS_EN[j.job]?JOBS_EN[j.job][0]:j.base;
 const skillOwn=(j,i)=>lang==='en'&&JOBS_EN[j.job]&&JOBS_EN[j.job][1][i]?JOBS_EN[j.job][1][i]:j.skills[i].own;
 
@@ -478,13 +489,13 @@ function renderSum(){
     s?`<span class="slot" title="Slot 3" style="width:auto;padding:0 4px;gap:3px;display:flex;align-items:center"><img src="${IMG[s.id]}" alt="">${st.lv7?'Lv.7':''}</span>`:'<span class="slot e" title="Slot 3"></span>',
     b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${esc(b.stat)}</span>`:'<span class="slot e" title="Slot 4"></span>'
   ].join('');
-  const rows=[[t('rJob'),j?j.job:'—'],[t('rSkill'),k?k.name:'—'],['Slot 4',b?b.stat:'—'],['Slot 3',s?s.name+(st.lv7?' Lv.7':''):'—'],['Slot 2',t('random')],[t('rRefine'),'+7'],[t('rCross'),st.cross?t('yes'):t('no')]];
-  $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  const rows=[[t('rJob'),j?j.job:'—'],[t('rSkill'),k?k.name:'—'],['Slot 4',b?b.stat:'—'],['Slot 3',s?s.name+(st.lv7?' Lv.7':' Lv.1'):'—',s&&SET_STATS[s.id]?SET_STATS[s.id][st.lv7?7:1]:''],['Slot 2',t('random')],[t('rRefine'),'+7'],[t('rCross'),st.cross?t('yes'):t('no')]];
+  $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2]?`<small class="sub">(${esc(r[2])})</small>`:''}</dd></div>`).join('');
   const miss=[!b&&t('mBook'),!j&&t('mJob'),j&&!k&&t('mSkill')].filter(Boolean);
   $('wait').textContent=miss.length?t('miss')+miss.join(', '):t('done');
   const step=!b?0:!k?1:2;
   [...$('steps').children].forEach((e,i)=>e.classList.toggle('done',i<step));
-  window.__txt=rows.map(r=>`${r[0]}: ${r[1]}`).join('\n');
+  window.__txt=rows.map(r=>`${r[0]}: ${r[1]}${r[2]?' ('+r[2]+')':''}`).join('\n');
 }
 function renderPrice(){
   const L=[[t('pBase'),PRICE_BASE]];
