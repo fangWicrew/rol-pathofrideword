@@ -513,6 +513,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .set.sp:disabled .sn{color:#8a83a6}
 .set.sp:disabled .sl,.set.sp:disabled .sl .bad{color:#6c6688}
 .set.sp:disabled .sp-ck{min-width:0;height:auto;padding:3px 9px;border:1px solid #f0545a66;border-radius:99px;background:#f0545a1f;color:#ff9a9e;font:600 11px/1.2 Kanit,sans-serif}
+/* สรุปข้อมูล: บรรทัด stat bonus ใต้ชื่อออปใน Slot 4 */
+.sum dd small.sd{display:block;margin-top:3px;font:400 11px/1.35 Kanit,sans-serif;color:#cfc6ec}
+.sum dd small.sd .bad{color:#ff8a8f}
+.sum dd:has(.sd){display:flex;flex-direction:column;align-items:flex-end}
 </style>
 <script>
 {
@@ -804,11 +808,11 @@ function renderSum(){
   $('roImg').src=k&&IMG[k.icon]?IMG[k.icon]:IMG.book;
   $('roName').textContent=k?'+7 '+k.name:b?'+7 [Season] Blank Rideword':t('noBookYet');
   $('roDesc').textContent=k?jobBase(j)+'\n'+skillOwn(j,st.skill):t('emptyDesc')+(g?'\n'+t('waitSkill'):'');
-  $('roBar').innerHTML=['<span class="slot e" title="Slot 1"></span>',`<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">${g&&k?'Lv.2':t('random')}</span>`,s?`<span class="slot" title="Slot 3"><img src="${IMG[s.id]}" alt=""></span>`:b?`<span class="slot" title="Slot 3" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 3"></span>',b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 4"></span>'].join('');
+  $('roBar').innerHTML=['<span class="slot e" title="Slot 1"></span>',`<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">${g&&k?'Lv.2':t('random')}</span>`,b?`<span class="slot" title="Slot 3" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 3"></span>',s?`<span class="slot" title="Slot 4"><img src="${IMG[s.id]}" alt=""></span>`:b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 4"></span>'].join('');
   const rows=[[t('rPkg'),pk?t('pk'+pk.id):'—',pk?'g':''],[t('rBook'),s?s.name+' Lv.7 / '+t('vRS'):pk&&!needSet()?t('vRS')+' / '+t('vRS'):'—',b?'c':'']];
   if(g||j)rows.push([t('rJob'),j?j.job:'—',j?'p':''],[t('rSkill'),k?k.sk:'—','',k?k.sk+' ('+k.name+')':'—']);
-  rows.push(['Slot 2',!pk?'—':g?(k?k.sk+' Lv.2':t('vSkill2')):t('vRand')],['Slot 3',pk?t('vRandStat'):'—'],['Slot 4',!pk?'—':pk.id>=2?t('vSp7'):t('vRandStat')]);
-  $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${r[2]?`<span class="pill ${r[2]}">${esc(r[1])}</span>`:esc(r[1])}</dd></div>`).join('');
+  rows.push(['Slot 2',!pk?'—':g?(k?k.sk+' Lv.2':t('vSkill2')):t('vRand')],['Slot 3',pk?t('vRandStat'):'—'],s?['Slot 4',s.name+' Lv.7','',s.name+' Lv.7 ('+(SET_STATS[s.id]?SET_STATS[s.id][7]:'')+')',statsLine(s.id)]:['Slot 4',!pk?'—':pk.id>=2?t('vSp7'):t('vRandStat')]);
+  $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${r[2]?`<span class="pill ${r[2]}">${esc(r[1])}</span>`:esc(r[1])}${r[4]?`<small class="sd">${r[4]}</small>`:''}</dd></div>`).join('');
   const miss=[!pk&&t('mPkg'),!b&&t('mBook'),g&&!j&&t('mJob'),g&&j&&!k&&t('mSkill')].filter(Boolean);
   $('wait').textContent=miss.length?t('miss')+miss.join(', '):t('done');$('wait').className='wait '+(miss.length?'warn':'ok');
   const dn=[!!pk,!!b,!!pk&&(!g||!!k),false];
