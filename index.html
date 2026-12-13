@@ -124,6 +124,7 @@ select,input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 12
     <p class="lnk"><span data-t="lnk2"></span><a href="https://news.rolth.maxion.gg/2026/09/23/rideword%f0%9f%93%9a-ragnarok-landverse-thailand-path-of-rideword-chapter-3-the-forbidden-page/" target="_blank" rel="noopener noreferrer" data-t="here"></a></p>
     <div id="s2body">
       <div><label class="l" for="job" data-t="job"></label><select id="job"></select></div>
+      <div class="pages" id="pages"></div>
       <div class="skills" id="skills"></div>
     </div>
   </section>
@@ -517,6 +518,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sum dd small.sd{display:block;margin-top:3px;font:400 11px/1.35 Kanit,sans-serif;color:#cfc6ec}
 .sum dd small.sd .bad{color:#ff8a8f}
 .sum dd:has(.sd){display:flex;flex-direction:column;align-items:flex-end}
+/* Slot 2 Page picker (แบบการันตี) */
+.pages:empty{display:none}
+.pages{margin-top:16px;padding:14px 16px;border:1px solid #d9b36c59;border-radius:14px;background:#ffffff0a}
+.pages .pg-h{margin:0;font:600 17px/1.3 Kanit,sans-serif;color:#ffe08a}
+.pages .pg-n{margin:2px 0 10px;font-size:12.5px;color:var(--mute)}
+.pages .pg-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.sk.pg{padding:10px 12px}.sk.pg b{font-size:15px}.sk.pg span{font-size:12.5px;margin-top:2px}
 </style>
 <script>
 {
@@ -648,7 +656,7 @@ const JOBS = [
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const setOf=id=>SETS.find(s=>s.id===id);
-let st={pkg:0,set:'',job:'',skill:null};
+let st={pkg:0,set:'',job:'',skill:null,page:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem('rw-order')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('rw-order',JSON.stringify(st))}catch(e){}};
 
@@ -673,7 +681,7 @@ const T={
   s2na:'แบบนี้ Slot 2 สุ่ม ไม่ต้องเลือกอาชีพและสกิล',s2pick:'เลือกแบบที่ต้องการก่อน ถ้าเป็นแบบการันตี Slot 2 ค่อยเลือกสกิลตรงนี้',
   h3:'สรุปข้อมูล',weight:'น้ำหนัก: 0',noBookYet:'ยังไม่ได้เลือกสมุด',emptyDesc:'หนังสือ Rideword เปล่าๆ',waitSkill:'รอเลือกอาชีพและสกิล',random:'สุ่ม',
   rPkg:'แบบที่เลือก',rBook:'สมุดที่เลือก',rJob:'อาชีพ',rSkill:'Skill ที่เลือก',
-  miss:'ยังขาด: ',mPkg:'แบบที่ต้องการ',mBook:'สมุด',mJob:'อาชีพ',mSkill:'สกิล',done:'แคปหน้าจอส่งมาที่ Facebook : Fang Surapakdee ได้เลย',
+  miss:'ยังขาด: ',mPkg:'แบบที่ต้องการ',mBook:'สมุด',mJob:'อาชีพ',mSkill:'สกิล',mPage:'Page Slot 2',pgHead:'เลือกการันตี Slot 2',pgNote:'แบบการันตีได้ Page II = เพิ่มดาเมจสกิลที่เลือก 5% (ไม่ส่งผลใน WoE)',pgDmg:(k,n)=>`เพิ่มดาเมจสกิล ${k} ${n}%`,done:'แคปหน้าจอส่งมาที่ Facebook : Fang Surapakdee ได้เลย',
   total:'ราคา',pkgPrice:'ราคาแพ็กเกจ',unit:'บาท',priceNoPkg:'เลือกแบบที่ต้องการก่อน จึงจะเห็นราคา',priceNoBook:'เลือกเซ็ตสมุดเพื่อดูราคา',
   copy:'คัดลอกเป็นข้อความ',reset:'เริ่มใหม่',copied:'คัดลอกแล้ว วางในแชท Facebook : Fang Surapakdee ได้เลย',copyFail:'คัดลอกไม่ได้ ใช้แคปหน้าจอแทน'
  },
@@ -693,7 +701,7 @@ const T={
   s2na:'Slot 2 is random in this package, so no job or skill is needed.',s2pick:'Choose a package first. Pick a skill here only for the Guaranteed Slot 2 package.',
   h3:'Summary',weight:'Weight: 0',noBookYet:'No book selected yet',emptyDesc:'An empty Rideword book.',waitSkill:'Waiting for a job and skill.',random:'Random',
   rPkg:'Package',rBook:'Selected book',rJob:'Job',rSkill:'Selected skill',
-  miss:'Still missing: ',mPkg:'package',mBook:'book',mJob:'job',mSkill:'skill',done:'Screenshot this and send it to Facebook : Fang Surapakdee',
+  miss:'Still missing: ',mPkg:'package',mBook:'book',mJob:'job',mSkill:'skill',mPage:'Slot 2 Page',pgHead:'Choose your guaranteed Slot 2',pgNote:'The Guaranteed package gives Page II = +5% damage to that skill (no effect in WoE)',pgDmg:(k,n)=>`+${n}% ${k} damage`,done:'Screenshot this and send it to Facebook : Fang Surapakdee',
   total:'Price',pkgPrice:'Package price',unit:'THB',priceNoPkg:'Choose a package to see the price',priceNoBook:'Choose a book set to see the price',
   copy:'Copy as text',reset:'Reset',copied:'Copied. Paste it into your chat with Facebook : Fang Surapakdee',copyFail:'Could not copy. Please use a screenshot instead'
  }
@@ -797,25 +805,43 @@ function renderBooks(){
   box.innerHTML=`<p class="note" style="margin:0 0 10px">${esc(t('pickSet'))}</p><div class="setpick">`+pickSets().sort((a,b)=>(setStock(b)>0)-(setStock(a)>0)).map(id=>{const s=setOf(id),n=setStock(id),off=n<1;
     return `<button class="set sp" type="button" data-set="${id}" aria-pressed="${st.set===id}"${off?' disabled':''}><span class="seth"><img src="${IMG[id]}" alt=""><span><b class="sn">${esc(s.name)} Lv.7</b><span class="sl">${statsLine(id)}</span></span></span><span class="sp-ck" aria-hidden="true">${off?esc(t('soldOut')):'✓'}</span></button>`}).join('')+'</div>';
 }
+/* Slot 2 = Page (ข่าว Rideword Chapter 2): อาชีพละ 4 แบบ  Lv.I +2% / Lv.II +5% / Lv.III +10% + stat เสริม
+   แบบการันตี Slot 2 = Page II ที่ลูกค้าเลือก  [ชื่อ Page, สกิลที่ได้ผล] */
+const PAGES={
+ 'Rune Knight':[['Sonic','Sonic Wave'],['Dragon','Dragon Breath / Dragon Breath – WATER'],['Ignition','Ignition Break'],['Hundred','Hundred Spear']],
+ 'Royal Guard':[['Cannon','Cannon Spear'],['Over','Over Brand'],['Earth','Earth Drive'],['Genesis','Genesis Ray']],
+ 'Mechanic':[['Tornado','Axe Tornado'],['Power','Power Swing'],['Vulcan','Vulcan Arm'],['Arm','Arm Cannon']],
+ 'Genetic':[['Cart C','Cart Cannon'],['Cart T','Cart Tornado'],['Hell','Hell Plant'],['Spore','Spore Explosion']],
+ 'Warlock':[['Soul','Soul Expansion'],['Chain','Chain Lightning'],['Jack','Jack Frost'],['Strain','Earth Strain']],
+ 'Sorcerer':[['Diamond','Diamond Dust'],['Grave','Earth Grave'],['Varetyr','Varetyr Spear'],['Psychic','Psychic Wave']],
+ 'Minstrel & Wanderer':[['Severe','Severe Rainstorm'],['Echo','Great Echo'],['Reverb','Reverberation'],['Metallic','Metallic Sound']],
+ 'Ranger':[['Arrow','Arrow Storm'],['Aimed','Aimed Bolt'],['Warg','Warg Strike'],['Focus','Focus Arrow Strike']],
+ 'Guillotine Cross':[['Cross','Cross Impact'],['Ripper','Cross Ripper Slasher'],['Rolling','Rolling Cutter'],['Counter','Counter Slash']],
+ 'Shadow Chaser':[['Fatal','Fatal Menace'],['Triangle','Triangle Shot'],['Burst','Poison Burst'],['Rock','Crimson Rock']],
+ 'Arch Bishop':[['Judex','Judex'],['Ado','Adoramus'],['Duple','Duple Light'],['Healing','Heal']],
+ 'Sura':[['Rampage','Rampage Blast'],['Tiger','Tiger Cannon'],['Ride','Lightning Ride'],['Knuckle','Knuckle Arrow']],
+};
+const pageOf=()=>{const l=PAGES[st.job];return l&&st.page!=null?l[st.page]:null};
 function renderJobs(){
   $('job').innerHTML=`<option value="">${t('pickJob')}</option>`+JOBS.map(j=>`<option value="${esc(j.job)}"${st.job===j.job?' selected':''}>${esc(j.job)}</option>`).join('');
-  const j=JOBS.find(x=>x.job===st.job);
+  const j=JOBS.find(x=>x.job===st.job), pl=PAGES[st.job];
+  $('pages').innerHTML=st.pkg===3&&j&&pl?`<p class="pg-h">${esc(t('pgHead'))}</p><p class="pg-n">${esc(t('pgNote'))}</p><div class="pg-grid">`+pl.map((x,i)=>`<button class="sk pg" type="button" data-pg="${i}" aria-pressed="${st.page===i}"><b>${esc(x[0])} Page II</b><span>${esc(t('pgDmg',x[1],5))}</span></button>`).join('')+'</div>':'';
   $('skills').innerHTML=j?`<p class="base">${t('baseAll')}${esc(jobBase(j)).replace(/\n/g,'<br>')}</p>`+j.skills.map((k,i)=>`<button class="sk" type="button" data-k="${i}" aria-pressed="${st.skill===i}"><b>${esc(k.name)}</b><span>${esc(skillOwn(j,i))}</span></button>`).join(''):`<div class="empty">${t('pickJobFirst')}</div>`;
 }
 function renderSum(){
   const pk=PKGS.find(p=>p.id===st.pkg), g=st.pkg===3;
-  const s=needSet()&&st.set?setOf(st.set):null, b=pk&&(!needSet()||s), j=JOBS.find(x=>x.job===st.job), k=j&&j.skills[st.skill];
+  const s=needSet()&&st.set?setOf(st.set):null, b=pk&&(!needSet()||s), j=JOBS.find(x=>x.job===st.job), k=j&&j.skills[st.skill], pg=pageOf();
   $('roImg').src=k&&IMG[k.icon]?IMG[k.icon]:IMG.book;
   $('roName').textContent=k?'+7 '+k.name:b?'+7 [Season] Blank Rideword':t('noBookYet');
   $('roDesc').textContent=k?jobBase(j)+'\n'+skillOwn(j,st.skill):t('emptyDesc')+(g?'\n'+t('waitSkill'):'');
-  $('roBar').innerHTML=['<span class="slot e" title="Slot 1"></span>',`<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">${g&&k?'Lv.2':t('random')}</span>`,b?`<span class="slot" title="Slot 3" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 3"></span>',s?`<span class="slot" title="Slot 4"><img src="${IMG[s.id]}" alt=""></span>`:b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 4"></span>'].join('');
+  $('roBar').innerHTML=['<span class="slot e" title="Slot 1"></span>',`<span class="slot" title="Slot 2" style="width:auto;padding:0 6px">${g&&pg?'Lv.2':t('random')}</span>`,b?`<span class="slot" title="Slot 3" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 3"></span>',s?`<span class="slot" title="Slot 4"><img src="${IMG[s.id]}" alt=""></span>`:b?`<span class="slot" title="Slot 4" style="width:auto;padding:0 6px">${t('random')}</span>`:'<span class="slot e" title="Slot 4"></span>'].join('');
   const rows=[[t('rPkg'),pk?t('pk'+pk.id):'—',pk?'g':''],[t('rBook'),s?s.name+' Lv.7 / '+t('vRS'):pk&&!needSet()?t('vRS')+' / '+t('vRS'):'—',b?'c':'']];
   if(g||j)rows.push([t('rJob'),j?j.job:'—',j?'p':''],[t('rSkill'),k?k.sk:'—','',k?k.sk+' ('+k.name+')':'—']);
-  rows.push(['Slot 2',!pk?'—':g?(k?k.sk+' Lv.2':t('vSkill2')):t('vRand')],['Slot 3',pk?t('vRandStat'):'—'],s?['Slot 4',s.name+' Lv.7','',s.name+' Lv.7 ('+(SET_STATS[s.id]?SET_STATS[s.id][7]:'')+')',statsLine(s.id)]:['Slot 4',!pk?'—':pk.id>=2?t('vSp7'):t('vRandStat')]);
+  rows.push(!pk?['Slot 2','—']:g?(pg?['Slot 2',pg[0]+' Page II','',pg[0]+' Page II ('+t('pgDmg',pg[1],5)+')',esc(t('pgDmg',pg[1],5))]:['Slot 2',t('vSkill2')]):['Slot 2',t('vRand')],['Slot 3',pk?t('vRandStat'):'—'],s?['Slot 4',s.name+' Lv.7','',s.name+' Lv.7 ('+(SET_STATS[s.id]?SET_STATS[s.id][7]:'')+')',statsLine(s.id)]:['Slot 4',!pk?'—':pk.id>=2?t('vSp7'):t('vRandStat')]);
   $('sum').innerHTML=rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${r[2]?`<span class="pill ${r[2]}">${esc(r[1])}</span>`:esc(r[1])}${r[4]?`<small class="sd">${r[4]}</small>`:''}</dd></div>`).join('');
-  const miss=[!pk&&t('mPkg'),!b&&t('mBook'),g&&!j&&t('mJob'),g&&j&&!k&&t('mSkill')].filter(Boolean);
+  const miss=[!pk&&t('mPkg'),!b&&t('mBook'),g&&!j&&t('mJob'),g&&j&&!pg&&t('mPage'),g&&j&&!k&&t('mSkill')].filter(Boolean);
   $('wait').textContent=miss.length?t('miss')+miss.join(', '):t('done');$('wait').className='wait '+(miss.length?'warn':'ok');
-  const dn=[!!pk,!!b,!!pk&&(!g||!!k),false];
+  const dn=[!!pk,!!b,!!pk&&(!g||(!!k&&!!pg)),false];
   [...$('steps').children].forEach((e,i)=>e.classList.toggle('done',dn[i]));
   window.__txt=rows.map(r=>`${r[0]}: ${r[3]||r[1]}`).join('\n');
 }
@@ -831,7 +857,8 @@ function all(){renderPkgs();renderBooks();renderJobs();renderSum();renderPrice()
 
 $('pkgs').addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c){st.pkg=+c.dataset.p;if(!needSet())st.set='';all()}});
 $('books').addEventListener('click',e=>{const c=e.target.closest('[data-set]');if(c&&!c.disabled){st.set=c.dataset.set;all()}});
-$('job').addEventListener('change',e=>{st.job=e.target.value;st.skill=null;all()});
+$('job').addEventListener('change',e=>{st.job=e.target.value;st.skill=null;st.page=null;all()});
+$('pages').addEventListener('click',e=>{const c=e.target.closest('[data-pg]');if(c){st.page=+c.dataset.pg;all()}});
 $('skills').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){st.skill=+c.dataset.k;all();if(innerWidth<1000)$('s3').scrollIntoView({behavior:'smooth'})}});
 /* แถบขั้นตอน: ปุ่มที่ active ตามที่กด / ตามตำแหน่งที่เลื่อนอยู่ */
 let navLock=0;
@@ -850,10 +877,11 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
 $('steps').addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){const el=$(c.dataset.go);if(!el)return;setActive(NAV.indexOf(c.dataset.go));navLock=Date.now()+1200;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
 document.querySelector('.lang').addEventListener('click',e=>{const c=e.target.closest('[data-l]');if(c)setLang(c.dataset.l)});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.__txt);$('toast').textContent=t('copied')}catch(e){$('toast').textContent=t('copyFail')}});
-$('reset').addEventListener('click',()=>{st={pkg:0,set:'',job:'',skill:null};$('toast').textContent='';all()});
+$('reset').addEventListener('click',()=>{st={pkg:0,set:'',job:'',skill:null,page:null};$('toast').textContent='';all()});
 if(st.pkg&&!PKGS.some(p=>p.id===st.pkg))st.pkg=0;
 delete st.book;delete st.fset;if(st.set&&!SETS.some(x=>x.id===st.set))st.set='';
 if(st.job&&!JOBS.some(j=>j.job===st.job)){st.job='';st.skill=null}
+if(st.page==null||!PAGES[st.job]||!PAGES[st.job][st.page])st.page=null;
 
 /* ===== สต็อกจาก Google Sheet ===== */
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTaB_M2DX3fgbPl_fXdUsf4b1vw86HT3x9XzSB5EMfiRCLgqrmJQsUsLlTZG6V-sGL9Z5ZetOrbn2t7/pub?gid=1508724085&single=true&output=csv';
