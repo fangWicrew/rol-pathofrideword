@@ -778,16 +778,19 @@ const ICO={
 };
 const statIcon=x=>{const k=String(x).match(/^[A-Za-z]+/),p=ICO[k?k[0].toUpperCase():'']||ICO.INT;return `<svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`};
 const statFmt=x=>{const m=String(x).match(/^([A-Za-z]+)\s*(\+\d+)$/);return m?`${esc(m[1])} <span class="nv">${m[2]}</span>`:esc(x)};
-const statsLine=id=>SET_STATS[id]?SET_STATS[id][7].split(' / ').map(x=>/ -\d/.test(x)?`<span class="bad">${esc(x)}</span>`:esc(x)).join(' / '):'';
+/* ค่าที่ติดลบแล้วเป็นข้อดี (เช่น ลดเวลาร่าย) ไม่ต้องแสดงเป็นสีแดง */
+const GOOD_MINUS=/^(VCT|FCT|After Cast Delay|Cooldown|Delay)/i;
+const statsLine=id=>SET_STATS[id]?SET_STATS[id][7].split(' / ').map(x=>/ -\d/.test(x)&&!GOOD_MINUS.test(x)?`<span class="bad">${esc(x)}</span>`:esc(x)).join(' / '):'';
 /* เซ็ตที่ให้เลือกสำหรับแบบมีออปพิเศษ / แบบการันตี (ไม่ต้องเลือก stat แล้ว) */
-const PICK_SETS=['gp','lh','eb'];
+/* เซ็ตที่ให้เลือก: ทุกเซ็ต (Enduring Warrior ขึ้นเฉพาะตอนมีของในชีต เพราะยังไม่เคยขาย) */
+const pickSets=()=>SETS.map(x=>x.id).filter(id=>id!=='ew'||setStock(id)>0);
 const setStock=id=>STOCK[id]||0;
 const needSet=()=>st.pkg===2||st.pkg===3;
 function renderBooks(){
   const box=$('books');
   if(!st.pkg){box.innerHTML=`<div class="empty">${t('pickPkgFirst')}</div>`;return}
   if(!needSet()){box.innerHTML=`<div class="set stat-only"><div class="seth"><img src="${IMG.book}" alt=""><div><h3>Status / Status</h3><p>${esc(t('statOnly'))}</p></div></div></div>`;return}
-  box.innerHTML=`<p class="note" style="margin:0 0 10px">${esc(t('pickSet'))}</p><div class="setpick">`+[...PICK_SETS].sort((a,b)=>(setStock(b)>0)-(setStock(a)>0)).map(id=>{const s=setOf(id),n=setStock(id),off=n<1;
+  box.innerHTML=`<p class="note" style="margin:0 0 10px">${esc(t('pickSet'))}</p><div class="setpick">`+pickSets().sort((a,b)=>(setStock(b)>0)-(setStock(a)>0)).map(id=>{const s=setOf(id),n=setStock(id),off=n<1;
     return `<button class="set sp" type="button" data-set="${id}" aria-pressed="${st.set===id}"${off?' disabled':''}><span class="seth"><img src="${IMG[id]}" alt=""><span><b class="sn">${esc(s.name)} Lv.7</b><span class="sl">${statsLine(id)}</span></span></span><span class="sp-ck" aria-hidden="true">${off?esc(t('soldOut')):'✓'}</span></button>`}).join('')+'</div>';
 }
 function renderJobs(){
@@ -845,7 +848,7 @@ document.querySelector('.lang').addEventListener('click',e=>{const c=e.target.cl
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.__txt);$('toast').textContent=t('copied')}catch(e){$('toast').textContent=t('copyFail')}});
 $('reset').addEventListener('click',()=>{st={pkg:0,set:'',job:'',skill:null};$('toast').textContent='';all()});
 if(st.pkg&&!PKGS.some(p=>p.id===st.pkg))st.pkg=0;
-delete st.book;delete st.fset;if(st.set&&!PICK_SETS.includes(st.set))st.set='';
+delete st.book;delete st.fset;if(st.set&&!SETS.some(x=>x.id===st.set))st.set='';
 if(st.job&&!JOBS.some(j=>j.job===st.job)){st.job='';st.skill=null}
 
 /* ===== สต็อกจาก Google Sheet ===== */
